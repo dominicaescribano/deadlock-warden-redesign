@@ -1,0 +1,15 @@
+# Valve-extracted content (keep local, do not redistribute)
+references/original-model/*
+!references/original-model/.gitkeep
+
+# Build output
+output/*
+!output/.gitkeep
+
+# Blender / Python / OS
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
