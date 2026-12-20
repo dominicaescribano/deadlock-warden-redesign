@@ -17,6 +17,7 @@ A lore-inspired redesign of Deadlock's Warden, replacing his existing Neon Prime
 - Approved concept art: `references/concept-art/`
 - Original Warden in-game model: `references/original-model/`
 - Additional inspiration and reference material: `references/`
+- The concept sheet in references/concept-art/ is an early draft. Where it conflicts with this brief, the brief takes precedence.
 
 ## Design goals
 
@@ -101,7 +102,7 @@ Avoid:
 - Cape movement should be explored using available physics or cloth simulation functionality.
 - Must keep Warden's mesh names, body group, and bone-based attachments so the compiled model matches the original's structure.
 - Must keep proportions compatible with the existing hitboxes and collision size.
-- The cape needs its own cloth proxy and simulation setup, modeled on the original's
+- The cape needs its own cloth proxy and simulation setup, modeled on the original's.
 
 ### Visual constraints
 
@@ -110,32 +111,34 @@ Avoid:
 - Important accessories should remain visually distinguishable without becoming distracting.
 - Purple emissive effects should be restrained and intentional.
 - The overall model must feel consistent with Deadlock's existing art direction.
+- Fine detail must survive the in-game solid outline and stylized lighting.
 
 ## Technical budget
 
-Measured from the original Warden model (glTF import into Blender 5.2.6 plus the decompiled `.vmdl`). Targets are proposals and may change after the pipeline smoke test.
+Measured from the original Warden model (glTF import into Blender 5.2.6 plus the decompiled `.vmdl` and `.vmat` files). Targets are proposals and may change after the pipeline smoke test.
 
 ### Original model measurements
 | Metric | Original (measured) | Target | Notes |
 |---|---|---|---|
-| Triangles, character (LOD0) | 102,185 (body 88,076, hat 6,674, cage_hand 5,781, front coat 596, rear coat 1,058) | At or under ~100k | Gun excluded. AI-generated meshes will need retopology to hit this |
+| Triangles, character (LOD0) | 102,185 (body 88,076, hat 6,674, cage_hand 5,781, front coat 596, rear coat 1,058) | At or under ~100k | Gun (35,189) excluded. AI-generated meshes will need retopology to hit this |
 | LODs | 4 sets (LOD0 to LOD3), switch thresholds 0 / 16 / 32 / 50 | LOD0 required; LOD1 to LOD3 decided after smoke test | LOD triangle counts not yet measured |
-| Bones | 283 in the Blender import; roughly 130 authored in the `.vmdl` (unverified) | Keep all authored bones | Difference is probably cloth-proxy bones. To verify |
-| Materials | 1 shared by all five character meshes; gun uses its own | 1 for the character, more only with a documented reason | Shader `pbr.vfx` |
-| Textures | Color 2048 x 2048; AO, normal and roughness are 1 x 1 Valve defaults | 2048 x 2048 color plus real AO/normal/roughness maps | The original has no real detail maps, so exceeding it is justified |
-| Channel layout | Texture file names suggest a color map plus a combined normal/roughness map | Match what `pbr.vfx` expects | Confirm from the `.vmat` |
+| Bones | 283 in the Blender import: 131 authored plus 152 generated cloth bones | Keep all 131 authored bones | Cloth bones are regenerated from the cloth proxy |
+| Materials | 1 shared by all character meshes (`warden_temp`, confirmed for all 20 mesh files); gun uses its own | 1 for the character, more only with a documented reason | Shader `pbr.vfx`, NPR lighting, solid color outline |
+| Textures | Color 2048 x 2048; metalness map and tint mask present; normal flat (1 x 1), roughness constant, AO default | 2048 x 2048 color, plus real AO, normal and roughness, metalness and tint masks | The original has no real detail maps, so exceeding it is justified |
+| Shader inputs | Separate color, normal, roughness, AO, metalness, tint mask, rim-light mask, self-illum mask | Match what `pbr.vfx` expects | Confirm the packing the compiler expects |
 | Proportions | Collision height 80, standing pivot z = 97.2 | Match, so hitboxes and camera stay valid | Measure Blender dimensions |
 
 ### Budget rules
 - Stay near the original's triangle count, material count and texture resolution unless a reason is documented.
 - Surface detail (stitching, rivets, frayed edges, wear) goes in textures, not geometry.
 - Silhouette-defining parts (hood, cape, coat hem, lantern, flasks) get geometry. Small hardware does not.
-- Purple emissive is limited to flasks, the ghoul-hand cage and the eye container. Whether the shader supports emissive is still to be confirmed.
+- Purple glow is limited to flasks, the ghoul-hand cage and the eye container. The shader supports self-illumination (`F_SELF_ILLUM` plus a mask texture), but the original character material doesn't enable it and it is untested alongside the outline feature. Fallback: paint the glow into the color texture.
+- The character renders with a solid dark outline. Fine detail must be sized to survive it.
 
 ### Rig plan
 - Keep the original skeleton, bone names, and hierarchy. Attachments, hitboxes, ragdoll and animations all reference them.
 - Keep mesh names (`body`, `hat`, `cage_hand`, `backfaces_front_coat`, `backfaces_rear_coat`) and the `low_violence` body group on `cage_hand`.
-- Coat: skin to existing bones, with the original's cloth setup as the model.
+- Coat: skin to existing bones, with the original's cloth setup as the model. Whether the original coat meshes use `$cloth_` vertex groups is still to be checked.
 - Cape: new cloth proxy and chain, modeled on the original's cloth setup. Record every added bone and test result here.
 - Belt equipment: the original has physics chains for a cage, handcuffs, club and keys. Reusing unused chains for hanging flasks is an option once confirmed they drive no meshes.
 
@@ -148,7 +151,7 @@ Measured from the original Warden model (glTF import into Blender 5.2.6 plus the
 
 ### Validation checklist (run for every build)
 - [ ] Opens in Blender with no missing or broken materials
-- [ ] Armature matches the original bone hierarchy
+- [ ] Armature matches the original authored bone hierarchy
 - [ ] Triangle and material counts are within budget
 - [ ] Mesh names, body group, and attachments unchanged
 - [ ] Compiles through the mod builder without errors
@@ -156,44 +159,8 @@ Measured from the original Warden model (glTF import into Blender 5.2.6 plus the
 - [ ] Idle, run, jump, dash and ability animations checked for clipping and stretching
 - [ ] Cloth (coat and cape) behaves during dashes, jumps and lifts
 - [ ] Hitbox and collision proportions unchanged
+- [ ] Outline and status effects render correctly
 - [ ] Readable at normal gameplay camera distance
-
-### Original model measurements
-| Metric | Original (measured) | Target | Notes |
-|---|---|---|---|
-| Triangle count (LOD0) | [ ] | [ ] | Blender: Statistics overlay, triangulated view |
-| LOD levels / triangles per LOD | [ ] | [ ] | |
-| Bone count | [ ] | [ ] | Source 2 Viewer / Blender armature |
-| Material count | [ ] | [ ] | |
-| Texture resolution per material | [ ] | [ ] | Color, normal, roughness/metalness, emissive |
-| Texture set / channel layout | [ ] | [ ] | Match the original's packing |
-| Model height and proportions | [ ] | [ ] | Match so animations and hitboxes stay valid |
-
-### Budget rules (proposed, to be revised after measuring)
-- Stay close to the original's triangle count, material count and texture resolution unless there's a documented reason to exceed them.
-- Surface detail (stitching, rivets, frayed edges, wear) goes in textures and normal maps, not geometry.
-- Silhouette-defining parts (hood, cape, coat hem, lantern, flasks) get geometry. Small hardware does not.
-- Emissive purple is limited to flasks, the ghoul-hand cage and the eye container, using the original's emissive setup.
-
-### Rig plan
-- Keep the original skeleton and its bone names and hierarchy.
-- Extra bones for the cape and coat hem are allowed only if existing animations don't need to drive them. Record each added bone here.
-- Decide per part: skinned to existing bones, extra bones, or cloth physics. Record the decision and test result.
-
-### Attachment points to preserve
-- [ ] Weapon attachment
-- [ ] Ability-related attachment points
-- [ ] Hand and hip positions that the lantern and flasks must not obstruct
-
-### Validation checklist (run for every build)
-- [ ] Opens in Blender with no missing or broken materials
-- [ ] Armature matches the original bone hierarchy
-- [ ] Triangle and material counts are within budget
-- [ ] Compiles through the mod builder without errors
-- [ ] Loads in game
-- [ ] Idle, run, jump, and ability animations checked for clipping and stretching
-- [ ] Readable at normal gameplay camera distance
-
 ## Scope
 
 ### In scope
