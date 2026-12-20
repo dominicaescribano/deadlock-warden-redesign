@@ -67,7 +67,7 @@
 **Verification:**
 - Each claim names the document, or the source file and commit, it came from, so it can be rechecked.
 - The latest builder version came from the CHANGELOG and release notes, and the latest Source 2 Viewer version from NuGet, because neither Releases page could be loaded fresh.
-- I checked my installed versions: builder 0.16.0 and Source 2 Viewer 21.2.7894 match the latest found. The mod manager is 2.2.0, older than the 2.4.0 source the AI read, so its disable and remove description may differ slightly.
+- I checked my installed versions: builder 0.16.0 and Source 2 Viewer 21.2.7894 match the latest found. The mod manager was 2.2.0, older than the 2.4.0 source the AI read, so I updated it to 2.4.0 to match.
 
 **What was wrong or needed correcting:**
 - The earlier assumption that the builder README requires CSDK 12 was based on an October copy. Builder 0.13.0 (2026-11-15) made CSDK 13 the default.

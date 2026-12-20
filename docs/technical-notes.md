@@ -3,7 +3,7 @@
 ## Environment
 - Windows, PowerShell/cmd
 - Blender 5.2.6 LTS
-- Source 2 Viewer CLI 21.2.7894, Deadlock Mod Builder 0.16.0, Deadlock Mod Manager 2.2.0, reduced CSDK 13
+- Source 2 Viewer CLI 21.2.7894, Deadlock Mod Builder 0.16.0, Deadlock Mod Manager 2.4.0, reduced CSDK 13
 - Deadlock Steam app ID: 1422450
 - All extracted Valve files live in `references/original-model/` (git-ignored, never committed)
 
@@ -145,7 +145,7 @@ All references were read on **2026-12-20** unless noted. Installed versions were
 | Deadlock Mod Builder | 0.16.0 | 0.16.0 (2026-12-13) | `CHANGELOG.md` and `docs/RELEASE_NOTES.md` on `main`. Up to date |
 | Reduced CSDK | 13 | 13 (builder default since 0.13.0) | Builder README and CHANGELOG |
 | Source 2 Viewer CLI | 21.2.7894 | 21.2 (2026-11-26) | NuGet package `ValveResourceFormat` 21.2.7894 (same project and version line). Matches the installed build; the GitHub Releases page was not loaded fresh |
-| Deadlock Mod Manager | 2.2.0 | 2.4.0 on `main` (commit `410aa30`, 2026-12-20) | `apps/desktop/package.json` in the source repo. A released build may be older. The behavior below was read from 2.4.0 source, so it may differ slightly from 2.2.0 |
+| Deadlock Mod Manager | 2.4.0 | 2.4.0 on `main` (commit `410aa30`, 2026-12-20) | `apps/desktop/package.json` in the source repo. Matches the installed version (updated from 2.2.0 on 2026-12-20) |
 | Blender | 5.2.6 LTS | 5.2 LTS recommended | Builder TROUBLESHOOTING lists 4.2 to 4.5, 5.0, 5.2 LTS and 5.3 as accepted |
 
 ### Deadlock Mod Builder
@@ -184,7 +184,7 @@ All references were read on **2026-12-20** unless noted. Installed versions were
 - **Self-illumination:** no in-game test is mentioned. The replacement-material glow setting is not mapped to `F_SELF_ILLUM` in the docs, and nothing says whether it works with the outline. Recoloring the hero's own materials does not offer emission.
 - **Also check in game:** gun aim and grip, and Face, which is marked Beta.
 
-**How does Deadlock Mod Manager deactivate and remove a mod?** From the source code at 2.4.0 (installed: 2.2.0), since the docs do not say:
+**How does Deadlock Mod Manager deactivate and remove a mod?** From the 2.4.0 source code, matching the installed version, since the docs do not say:
 - **Enable:** the VPK sits in `game\citadel\addons` (or a numbered shard folder past 99 files) as `pakNN_dir.vpk`, and the manager tracks it in a manifest.
 - **Disable:** renames the file to `<mod_id>_<original name>.vpk` so the game no longer loads it, and marks it disabled in the manifest. The file stays on disk.
 - **Remove (uninstall):** renames the files to staging names, removes the mod from the manifest, then deletes the VPKs and the mod's downloaded folder in the app's data. **Clear All Mods** deletes every tracked VPK.
