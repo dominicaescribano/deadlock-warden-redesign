@@ -99,6 +99,9 @@ Avoid:
 - Must minimize mesh clipping and deformation during animations.
 - Clothing and accessories should be modeled with animation compatibility in mind.
 - Cape movement should be explored using available physics or cloth simulation functionality.
+- Must keep Warden's mesh names, body group, and bone-based attachments so the compiled model matches the original's structure.
+- Must keep proportions compatible with the existing hitboxes and collision size.
+- The cape needs its own cloth proxy and simulation setup, modeled on the original's
 
 ### Visual constraints
 
@@ -110,7 +113,50 @@ Avoid:
 
 ## Technical budget
 
-Targets are derived from measurements of the original Warden model, not guesses. Measure first, then fill in the table.
+Measured from the original Warden model (glTF import into Blender 5.2.6 plus the decompiled `.vmdl`). Targets are proposals and may change after the pipeline smoke test.
+
+### Original model measurements
+| Metric | Original (measured) | Target | Notes |
+|---|---|---|---|
+| Triangles, character (LOD0) | 102,185 (body 88,076, hat 6,674, cage_hand 5,781, front coat 596, rear coat 1,058) | At or under ~100k | Gun excluded. AI-generated meshes will need retopology to hit this |
+| LODs | 4 sets (LOD0 to LOD3), switch thresholds 0 / 16 / 32 / 50 | LOD0 required; LOD1 to LOD3 decided after smoke test | LOD triangle counts not yet measured |
+| Bones | 283 in the Blender import; roughly 130 authored in the `.vmdl` (unverified) | Keep all authored bones | Difference is probably cloth-proxy bones. To verify |
+| Materials | 1 shared by all five character meshes; gun uses its own | 1 for the character, more only with a documented reason | Shader `pbr.vfx` |
+| Textures | Color 2048 x 2048; AO, normal and roughness are 1 x 1 Valve defaults | 2048 x 2048 color plus real AO/normal/roughness maps | The original has no real detail maps, so exceeding it is justified |
+| Channel layout | Texture file names suggest a color map plus a combined normal/roughness map | Match what `pbr.vfx` expects | Confirm from the `.vmat` |
+| Proportions | Collision height 80, standing pivot z = 97.2 | Match, so hitboxes and camera stay valid | Measure Blender dimensions |
+
+### Budget rules
+- Stay near the original's triangle count, material count and texture resolution unless a reason is documented.
+- Surface detail (stitching, rivets, frayed edges, wear) goes in textures, not geometry.
+- Silhouette-defining parts (hood, cape, coat hem, lantern, flasks) get geometry. Small hardware does not.
+- Purple emissive is limited to flasks, the ghoul-hand cage and the eye container. Whether the shader supports emissive is still to be confirmed.
+
+### Rig plan
+- Keep the original skeleton, bone names, and hierarchy. Attachments, hitboxes, ragdoll and animations all reference them.
+- Keep mesh names (`body`, `hat`, `cage_hand`, `backfaces_front_coat`, `backfaces_rear_coat`) and the `low_violence` body group on `cage_hand`.
+- Coat: skin to existing bones, with the original's cloth setup as the model.
+- Cape: new cloth proxy and chain, modeled on the original's cloth setup. Record every added bone and test result here.
+- Belt equipment: the original has physics chains for a cage, handcuffs, club and keys. Reusing unused chains for hanging flasks is an option once confirmed they drive no meshes.
+
+### Attachment points to preserve
+- [ ] `weapon_attach` (weapon_bone_R) and the gun
+- [ ] `ability_cast` (hand_L), `ability_apply` (spine_2), `ability_apply_ground`
+- [ ] `head_fx`, `mask` (head) and `healthbar`; hood and cap must not interfere
+- [ ] `zipline`, `idol`, `carry`, `hero_attach_0` to `hero_attach_4`
+- [ ] Hand and hip positions that the lantern and flasks must not obstruct
+
+### Validation checklist (run for every build)
+- [ ] Opens in Blender with no missing or broken materials
+- [ ] Armature matches the original bone hierarchy
+- [ ] Triangle and material counts are within budget
+- [ ] Mesh names, body group, and attachments unchanged
+- [ ] Compiles through the mod builder without errors
+- [ ] Loads in game
+- [ ] Idle, run, jump, dash and ability animations checked for clipping and stretching
+- [ ] Cloth (coat and cape) behaves during dashes, jumps and lifts
+- [ ] Hitbox and collision proportions unchanged
+- [ ] Readable at normal gameplay camera distance
 
 ### Original model measurements
 | Metric | Original (measured) | Target | Notes |

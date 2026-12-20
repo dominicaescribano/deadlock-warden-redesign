@@ -27,7 +27,34 @@
 - Next: extract the original Warden model, measure it, and fill in the technical budget table.
 - Process note: AI advice on tool settings needs checking against the actual UI. This setup had two errors, caught by comparing screenshots against the advice.
 
----
+## 2026-12-16: Extracting and measuring the original Warden model
+
+**Goal:** Extract Warden from the game files and fill in the technical budget with real measurements.
+
+**Prompt (summary):** Asked for commands to list and extract the model with Source 2 Viewer CLI, then for help reading the Blender import (a screen of unexplained blobs) and measuring it as a first-time Blender user.
+
+**AI output:** List and extract commands, glTF and decompile exports, and step-by-step Blender instructions for counting triangles, materials and bones.
+
+**Verification:**
+- Ran every command and read the errors myself. Both exports completed (`warden.glb`, then 533 files from the decompile).
+- Measured triangles per mesh in Blender and confirmed bones (283) and materials (`warden_temp`, shared by 5 meshes) in the UI.
+- Checked texture sizes in file properties (2048² color, 1×1 normal/roughness).
+- Confirmed the extracted files stay out of git.
+
+**What was wrong or needed correcting:**
+- The AI guessed the blobs in the viewport were physics shapes. They were the skeleton's bone display, and I found the fix by testing the eye icons in the Outliner.
+- The AI said hiding the top Outliner row would hide the meshes too. It didn't, because that row was the armature itself.
+- The AI described Blender 5.2 menu options from memory and several didn't exist in my version. I reported what I actually saw and the instructions were corrected.
+- My first extraction command had a typo and the wrong filter argument. The error output showed the problems.
+- The AI's estimate for the gun's triangle count (~35k) is an inference and still unverified.
+
+**Findings:**
+- Character is ~102k triangles at LOD0, with the body mesh at 86% of the total
+- 283 bones; 4 LOD levels per mesh
+- One shared material, one 2K color map, no real normal map
+- A cloth proxy mesh exists, and animations appear to come from a shared skeleton
+
+**Decision / next step:** Decompile the `.vmat` and read `warden.vmdl` for cloth, LOD and attachment details, then run the pipeline smoke test.
 
 ## Entry template
 [keep your template here]
