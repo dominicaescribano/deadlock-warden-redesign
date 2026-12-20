@@ -56,5 +56,26 @@
 
 **Decision / next step:** Decompile the `.vmat` and read `warden.vmdl` for cloth, LOD and attachment details, then run the pipeline smoke test.
 
+## 2026-12-20: Reading and recording the tool documentation
+
+**Goal:** Read the docs for the builder, Source 2 Viewer and Deadlock Mod Manager before building the real character, record tool versions, and answer three open questions: does Reduced CSDK 13 work with the builder, what is unverified in game, and how does the mod manager disable and remove mods.
+
+**Prompt (summary):** Asked the AI to read each reference in the hand-off list, check for newer builder releases (the copies read earlier were from October), and draft a References section with link, scope, date read and plan impacts.
+
+**AI output:** A References section for `docs/technical-notes.md` (now in the file), with tool versions, plan impacts per document, and answers to the three questions. The mod manager answers came from its source code, because its docs don't say what the actions change on disk.
+
+**Verification:**
+- Each claim names the document, or the source file and commit, it came from, so it can be rechecked.
+- The latest builder version came from the CHANGELOG and release notes, and the latest Source 2 Viewer version from NuGet, because neither Releases page could be loaded fresh.
+- I checked my installed versions: builder 0.16.0 and Source 2 Viewer 21.2.7894 match the latest found. The mod manager was 2.2.0, older than the 2.4.0 source the AI read, so I updated it to 2.4.0 to match.
+
+**What was wrong or needed correcting:**
+- The earlier assumption that the builder README requires CSDK 12 was based on an October copy. Builder 0.13.0 (2026-11-15) made CSDK 13 the default.
+- The assumption that loading the mod didn't touch the game install was wrong. **Launch modded** edits `gameinfo.gi` and keeps a `gameinfo.gi.bak` backup, which is also why a plain Steam launch didn't show the mod. My rule is to ask before touching game files, so this is noted here.
+- The 524,288-corner per-mesh limit no longer appears in the current model preparation doc. It stays an open question.
+- New for the plan: our own cape and coat only move with **Automatic secondary motion**, not the default physics mode. Replacement materials have a glow setting, but nothing says it has been tested with the outline.
+
+**Decision / next step:** Re-run Test my setup on builder 0.16.0, then apply the pending smoke test documentation (Task 2).
+
 ## Entry template
 [keep your template here]
