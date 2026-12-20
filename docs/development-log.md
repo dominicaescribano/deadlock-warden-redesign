@@ -66,9 +66,8 @@
 
 **Verification:**
 - Each claim names the document, or the source file and commit, it came from, so it can be rechecked.
-- The builder version came from the CHANGELOG and release notes, because the Releases page couldn't be loaded fresh. It still needs checking on the page.
-- The Source 2 Viewer version came from NuGet, not the GitHub Releases page, so it is marked unconfirmed.
-- My installed versions of the builder, Source 2 Viewer and the mod manager: [to record].
+- The latest builder version came from the CHANGELOG and release notes, and the latest Source 2 Viewer version from NuGet, because neither Releases page could be loaded fresh.
+- I checked my installed versions: builder 0.16.0 and Source 2 Viewer 21.2.7894 match the latest found. The mod manager is 2.2.0, older than the 2.4.0 source the AI read, so its disable and remove description may differ slightly.
 
 **What was wrong or needed correcting:**
 - The earlier assumption that the builder README requires CSDK 12 was based on an October copy. Builder 0.13.0 (2026-11-15) made CSDK 13 the default.
@@ -76,7 +75,7 @@
 - The 524,288-corner per-mesh limit no longer appears in the current model preparation doc. It stays an open question.
 - New for the plan: our own cape and coat only move with **Automatic secondary motion**, not the default physics mode. Replacement materials have a glow setting, but nothing says it has been tested with the outline.
 
-**Decision / next step:** Record my installed versions, update the builder to 0.16.0 if older and re-run Test my setup, then apply the pending smoke test documentation (Task 2).
+**Decision / next step:** Re-run Test my setup on builder 0.16.0, then apply the pending smoke test documentation (Task 2).
 
 ## Entry template
 [keep your template here]

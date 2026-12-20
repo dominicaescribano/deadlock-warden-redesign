@@ -3,7 +3,7 @@
 ## Environment
 - Windows, PowerShell/cmd
 - Blender 5.2.6 LTS
-- Source 2 Viewer CLI [version], Deadlock Mod Builder [version], reduced CSDK 13
+- Source 2 Viewer CLI 21.2.7894, Deadlock Mod Builder 0.16.0, Deadlock Mod Manager 2.2.0, reduced CSDK 13
 - Deadlock Steam app ID: 1422450
 - All extracted Valve files live in `references/original-model/` (git-ignored, never committed)
 
@@ -136,16 +136,16 @@ All 20 character mesh files (5 parts x 4 LODs) reference `warden_temp`; the gun 
 
 ## References
 
-All references were read on **2026-12-20** unless noted. Versions marked *to record* must come from my own install (Help/About, `--version`, or the installer name). Anything marked unconfirmed has not been checked against the source named.
+All references were read on **2026-12-20** unless noted. Installed versions were recorded from my own install on 2026-12-20. Anything marked unconfirmed has not been checked against the source named.
 
 ### Tool versions
 
 | Tool | Installed version | Latest found (2026-12-20) | Source of "latest" |
 |---|---|---|---|
-| Deadlock Mod Builder | *to record* | 0.16.0 (2026-12-13) | `CHANGELOG.md` and `docs/RELEASE_NOTES.md` on `main`. The Releases page was not loaded fresh; the last copy seen (Oct 2026) listed only `0.13.0-beta.5` to `beta.14`. Confirm on the page |
+| Deadlock Mod Builder | 0.16.0 | 0.16.0 (2026-12-13) | `CHANGELOG.md` and `docs/RELEASE_NOTES.md` on `main`. Up to date |
 | Reduced CSDK | 13 | 13 (builder default since 0.13.0) | Builder README and CHANGELOG |
-| Source 2 Viewer CLI | *to record* | 21.2 (2026-11-26), unconfirmed | NuGet package `ValveResourceFormat` 21.2.7894 (same project and version line). The GitHub Releases page was not loaded fresh |
-| Deadlock Mod Manager | *to record* | 2.4.0 on `main` (commit `410aa30`, 2026-12-20) | `apps/desktop/package.json` in the source repo. A released build may be older |
+| Source 2 Viewer CLI | 21.2.7894 | 21.2 (2026-11-26) | NuGet package `ValveResourceFormat` 21.2.7894 (same project and version line). Matches the installed build; the GitHub Releases page was not loaded fresh |
+| Deadlock Mod Manager | 2.2.0 | 2.4.0 on `main` (commit `410aa30`, 2026-12-20) | `apps/desktop/package.json` in the source repo. A released build may be older. The behavior below was read from 2.4.0 source, so it may differ slightly from 2.2.0 |
 | Blender | 5.2.6 LTS | 5.2 LTS recommended | Builder TROUBLESHOOTING lists 4.2 to 4.5, 5.0, 5.2 LTS and 5.3 as accepted |
 
 ### Deadlock Mod Builder
@@ -157,7 +157,7 @@ All references were read on **2026-12-20** unless noted. Versions marked *to rec
 | [TROUBLESHOOTING.md](https://github.com/OverseerAlbedo/deadlock-mod-builder/blob/main/docs/TROUBLESHOOTING.md) | Setup, compatibility, fixes for common failures | 2026-12-20 | CSDK 13 is the supported setup; CSDK 12 is legacy. S2V CLI 21.1 and 21.2 are supported, and changing the CLI makes the app re-extract the hero. **Physics mode must be Automatic secondary motion**, or our own cape and coat stay still (the default, Preserve original physics, only moves the hero's own cloth). A cape hung from the chest is simulated as a long skirt (Fine-tune → Long skirts). Hero VPKs built before the 2026-10-16 game update have a rotated camera; rebuild them |
 | [RELEASE_NOTES.md](https://github.com/OverseerAlbedo/deadlock-mod-builder/blob/main/docs/RELEASE_NOTES.md) | Notes for the current release (0.16.0) | 2026-12-20 | 0.16.0 reworks Automatic secondary motion for coats, sleeves, capes and skirts. Projects on Automatic built with an earlier version must be rebuilt, and models prepared earlier need Prepare model re-run. No list of what is or is not verified in game |
 | [CHANGELOG.md](https://github.com/OverseerAlbedo/deadlock-mod-builder/blob/main/CHANGELOG.md) | Version history, 0.13.0-alpha to 0.16.0 | 2026-12-20 (searched, not read in full) | 0.13.0 (2026-11-15) made CSDK 13 the default; earlier builds may not support it. Several cape and cloth fixes in 0.14.x to 0.16.0 |
-| [Releases page](https://github.com/OverseerAlbedo/deadlock-mod-builder/releases) | Installers | Not loaded fresh | Compare the installed version with 0.16.0 |
+| [Releases page](https://github.com/OverseerAlbedo/deadlock-mod-builder/releases) | Installers | Not loaded fresh | Installed 0.16.0 matches the latest in the CHANGELOG |
 | [DEVELOPMENT.md](https://github.com/OverseerAlbedo/deadlock-mod-builder/blob/main/docs/DEVELOPMENT.md) | Build and test commands | Not read (low priority) | None yet |
 
 ### Source 2 Viewer
@@ -165,7 +165,7 @@ All references were read on **2026-12-20** unless noted. Versions marked *to rec
 | Reference | Scope | Date read | Plan impacts |
 |---|---|---|---|
 | [Command-line guide](https://s2v.app/ValveResourceFormat/guides/command-line.html) | CLI options and examples | 2026-12-20 | `-i` input (the `_dir.vpk`), `-o` output, `-d` decompile (needs `-o`), `-e` extension filter (comma-separated), `-f` path prefix filter (case-insensitive; a bare folder name does not match, use `*name*`). `--gltf_export_format gltf\|glb` implies `-d`. The guide says arguments can change between versions, so record the CLI version with every command |
-| [Releases](https://github.com/ValveResourceFormat/ValveResourceFormat/releases) | Versions | Not loaded fresh; NuGet checked | Latest 21.2, unconfirmed. Builder versions before 0.14.6 could fail on some heroes with 21.2 ("Unsupported ModelDoc30"); Warden was not among the heroes named |
+| [Releases](https://github.com/ValveResourceFormat/ValveResourceFormat/releases) | Versions | Not loaded fresh; NuGet checked | Latest 21.2, matching the installed 21.2.7894. Builder versions before 0.14.6 could fail on some heroes with 21.2 ("Unsupported ModelDoc30"); Warden was not among the heroes named |
 
 ### Deadlock Mod Manager
 
@@ -176,7 +176,7 @@ All references were read on **2026-12-20** unless noted. Versions marked *to rec
 
 ### Answers to the reference questions
 
-**Does Reduced CSDK 13 work with the builder?** Yes, in current versions. Since 0.13.0 (2026-11-15) CSDK 13 is supported and is the default; the README copy that listed 12 predates that release. CSDK 12 with a downloaded model toolset is the older setup and still works. *Still open:* if the installed builder is a 0.13.0 beta from October, CSDK 13 was not yet officially supported even though Test my setup passed. Updating to 0.16.0 and running Test my setup again closes this.
+**Does Reduced CSDK 13 work with the builder?** Yes, in current versions. Since 0.13.0 (2026-11-15) CSDK 13 is supported and is the default; the README copy that listed 12 predates that release. CSDK 12 with a downloaded model toolset is the older setup and still works. The installed builder is 0.16.0, so CSDK 13 is the supported default. Running Test my setup again on 0.16.0 is a cheap final check.
 
 **What do the release notes say is not verified in game?** No release note lists unverified features. What the docs do say:
 - In general, a successful build and the previews do not replace checking the character in a match (TROUBLESHOOTING).
@@ -184,7 +184,7 @@ All references were read on **2026-12-20** unless noted. Versions marked *to rec
 - **Self-illumination:** no in-game test is mentioned. The replacement-material glow setting is not mapped to `F_SELF_ILLUM` in the docs, and nothing says whether it works with the outline. Recoloring the hero's own materials does not offer emission.
 - **Also check in game:** gun aim and grip, and Face, which is marked Beta.
 
-**How does Deadlock Mod Manager deactivate and remove a mod?** From the source code, since the docs do not say:
+**How does Deadlock Mod Manager deactivate and remove a mod?** From the source code at 2.4.0 (installed: 2.2.0), since the docs do not say:
 - **Enable:** the VPK sits in `game\citadel\addons` (or a numbered shard folder past 99 files) as `pakNN_dir.vpk`, and the manager tracks it in a manifest.
 - **Disable:** renames the file to `<mod_id>_<original name>.vpk` so the game no longer loads it, and marks it disabled in the manifest. The file stays on disk.
 - **Remove (uninstall):** renames the files to staging names, removes the mod from the manifest, then deletes the VPKs and the mod's downloaded folder in the app's data. **Clear All Mods** deletes every tracked VPK.
