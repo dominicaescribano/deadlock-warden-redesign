@@ -6,7 +6,7 @@ A lore-inspired redesign of Deadlock's Warden, replacing his existing Neon Prime
 
 ## Inspiration and references
 
-- **Primary visual reference:** Original AI-generated Warden concept art developed specifically for this project.
+- **Primary visual reference:** The approved front-view A-pose image in `references/concept-art/warden-front-approved.png`, AI-generated specifically for this project.
 - **Secondary inspiration:** Community-created Warden fan art depicting possible interpretations of his eventual canonical appearance. These designs inform the overall direction but will not be directly replicated.
 - **Character lore:** Warden's family history of militant alchemy, generational preparation for supernatural threats, and personal mission to protect humanity.
 - **Historical influences:** Early-20th-century military field uniforms, Edwardian clothing, and practical Victorian-era equipment.
@@ -14,10 +14,10 @@ A lore-inspired redesign of Deadlock's Warden, replacing his existing Neon Prime
 
 ### Key visual references
 
-- Approved concept art: `references/concept-art/`
+- Approved reference: the front-view A-pose image in `references/concept-art/warden-front-approved.png`
 - Original Warden in-game model: `references/original-model/`
 - Additional inspiration and reference material: `references/`
-- The concept sheet in references/concept-art/ is an early draft. Where it conflicts with this brief, the brief takes precedence.
+- The approved reference supersedes the earlier concept sheet in `references/concept-art/`, which is kept as an early draft. Where any image conflicts with this brief, the brief takes precedence.
 
 ## Design goals
 
@@ -28,7 +28,7 @@ Preserve Warden's recognizable identity while replacing the outdated placeholder
 - Retain his iconic thick mustache and shadowed eyes.
 - Use a structured military-style cap underneath a raised hood.
 - Maintain a broad, imposing, grounded silhouette.
-- Introduce an asymmetrical, weathered olive shoulder cape draped over one shoulder.
+- Introduce a symmetrical, weathered olive mantle over both shoulders. It drapes over the upper arms and hangs to mid-thigh, with a heavily frayed, tattered hem.
 - Use a substantial military field coat with a high collar.
 - Dark military trousers tucked into heavy-duty leather boots.
 - Heavy gloves and functional equipment harnesses.
@@ -55,7 +55,7 @@ Purple should primarily appear in alchemical equipment and supernatural componen
 ### Materials
 
 - **Clothing:** Heavy, weathered wool and canvas with visible stitching, reinforced sections, and natural wear.
-- **Cape:** Faded olive canvas or similar rugged fabric, with frayed edges, uneven wear, and visible repairs.
+- **Cape (mantle):** Faded olive canvas or similar rugged fabric, worn symmetrically over both shoulders, with a heavily frayed, tattered hem, uneven wear, and visible repairs.
 - **Leather:** Dark, aged leather for belts, harnesses, pouches, gloves, and boots.
 - **Metal:** Muted antique brass and darkened steel. Avoid excessive polished or ornamental metalwork.
 - **Alchemical equipment:** Glass flasks, brass fittings, and containers with subtle purple emissive contents.
@@ -67,7 +67,6 @@ Purple should primarily appear in alchemical equipment and supernatural componen
 - A caged ghoul hand, retained from Warden's existing character design.
 - A preserved supernatural eyeball in an alchemical container.
 - Binding Word-related equipment may remain attached to his belt.
-- A subtle eye emblem embroidered or incorporated into the olive cape. This should be its primary placement.
 
 The ghoul hand and eyeball represent harvested supernatural components with potential alchemical applications, not decorative hunting trophies.
 
@@ -83,7 +82,7 @@ Avoid:
 - Police uniforms or police-style hats.
 - Excessive steampunk machinery and gears.
 - Oversized decorative armor.
-- Superhero-style capes.
+- Superhero-style capes. The mantle covers both shoulders, so it must read as worn, practical field gear: heavy canvas, tattered hem, mid-thigh length, never a clean, flowing cape.
 - Excessive trophies or ornamental accessories.
 - Overly clean, pristine clothing.
 
@@ -102,7 +101,7 @@ Avoid:
 - Cape movement should be explored using available physics or cloth simulation functionality.
 - Must keep Warden's mesh names, body group, and bone-based attachments so the compiled model matches the original's structure.
 - Must keep proportions compatible with the existing hitboxes and collision size.
-- The cape needs its own cloth proxy and simulation setup, modeled on the original's.
+- The cape needs its own bone chains. The builder generates its cloth from them, so no hand-built cloth proxy is needed.
 
 ### Visual constraints
 
@@ -128,6 +127,9 @@ Measured from the original Warden model (glTF import into Blender 5.2.6 plus the
 | Shader inputs | Separate color, normal, roughness, AO, metalness, tint mask, rim-light mask, self-illum mask | Match what `pbr.vfx` expects | Confirm the packing the compiler expects |
 | Proportions | Collision height 80, standing pivot z = 97.2 | Match, so hitboxes and camera stay valid | Measure Blender dimensions |
 
+### AI test model against the budget (2026-12-20)
+- The body came out at 50,000 triangles from Hunyuan's 50k option, leaving about 50k of the ~100k target for the cape, caged hand and props.
+
 ### Budget rules
 - Stay near the original's triangle count, material count and texture resolution unless a reason is documented.
 - Surface detail (stitching, rivets, frayed edges, wear) goes in textures, not geometry.
@@ -138,8 +140,9 @@ Measured from the original Warden model (glTF import into Blender 5.2.6 plus the
 ### Rig plan
 - Keep the original skeleton, bone names, and hierarchy. Attachments, hitboxes, ragdoll and animations all reference them.
 - Keep mesh names (`body`, `hat`, `cage_hand`, `backfaces_front_coat`, `backfaces_rear_coat`) and the `low_violence` body group on `cage_hand`.
-- Coat: skin to existing bones, with the original's cloth setup as the model. Whether the original coat meshes use `$cloth_` vertex groups is still to be checked.
-- Cape: new cloth proxy and chain, modeled on the original's cloth setup. Record every added bone and test result here.
+- Coat: the coat skirt comes fused with the body from AI generation. In the test model it is skinned to the thighs. Whether it needs its own bone chains is an open question. Whether the original coat meshes use `$cloth_` vertex groups is still to be checked.
+- Cape: a separate mesh built in Blender. A flat cape shape is draped over the body with cloth simulation, then AI-textured from the approved reference. A script adds 4 to 6 bone chains named `cape_*`, and the builder's **Automatic secondary motion** simulates them. Not tested yet. Record every added bone and test result here.
+- Caged ghoul hand and eye flask: generate them as separate pieces later, because the AI test model dropped both. The hand also needs to be separate because `cage_hand` is its own mesh in the `low_violence` body group.
 - Belt equipment: the original has physics chains for a cage, handcuffs, club and keys. Reusing unused chains for hanging flasks is an option once confirmed they drive no meshes.
 
 ### Attachment points to preserve

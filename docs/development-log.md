@@ -77,5 +77,31 @@
 
 **Decision / next step:** Re-run Test my setup on builder 0.16.0, then apply the pending smoke test documentation (Task 2).
 
+## 2026-12-20: Choosing AI tools and the first AI-generated test model
+
+**Goal:** Pick free AI tools for modeling and rigging, then test one model end to end before any detail work.
+
+**Prompt (summary):** Asked the AI to research free image-to-3D, texturing and rigging tools that work without an NVIDIA GPU and whose terms allow a public portfolio, to write a reference image prompt from the brief, and to guide me through Blender, Mixamo and the builder.
+
+**AI output:**
+- Tool research and a recommendation: Hunyuan 3D Global for the model, Mixamo for the rig. The comparison is in `docs/technical-notes.md`.
+- A reference image prompt written from the brief (in `references/concept-art/prompts.md`).
+- Step-by-step Blender, Mixamo and builder instructions.
+
+**Verification:**
+- Inspected the Hunyuan model from front, back and side, in the untextured view, and checked the face count.
+- Checked the triangle count, transforms and texture in Blender.
+- Checked the Mixamo rig preview.
+- Confirmed the mod loads in game. This was a quick check only.
+
+**What was wrong or needed correcting:**
+- The AI flagged the symmetrical cape as against the brief and blocking, and proposed regenerating it. I chose to keep it as a design change. The AI then proposed a workaround: build the cape separately with its own bones.
+- Hunyuan dropped the ghoul hand (its cage now holds crystals) and the eye flask from the reference.
+- The default output was 1.5M triangles, 15x the budget. Fixed with the 50k option.
+- The glTF import rotation made the Dimensions panel misleading.
+- The AI could not read the builder's 0.16.0 release notes while planning, so the bone-chain plan for the cape rested on `MODEL_PREPARATION.md` alone. The notes were read later, while writing this entry. They don't contradict the plan, but the cape is still untested.
+
+**Decision / next step:** Full in-game check of the test model (animations, coat, gun, attachments), then the cape test.
+
 ## Entry template
 [keep your template here]
