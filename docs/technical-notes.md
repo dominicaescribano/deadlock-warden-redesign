@@ -10,8 +10,11 @@
 ## Pipeline status
 1. Extract the original model (done)
 2. Measure and document it (done)
-3. Pipeline smoke test: compile the unmodified model and load it in game (next)
-4. Edit/replace meshes in Blender (not started)
+3. Pipeline smoke test (done; results to be documented in their own PR)
+4. AI model pipeline test: reference image to a model that loads in game (done, quick check only)
+5. Full in-game check of the test model: animations, coat, gun, attachments, hitboxes (next)
+6. Cape test: separate mesh with `cape_*` bone chains (not started)
+7. Final character model: caged hand, eye flask, props and detail (not started)
 
 ## Extraction commands
 Replace `<REPO>` with your local repo path.
@@ -112,12 +115,47 @@ All 20 character mesh files (5 parts x 4 LODs) reference `warden_temp`; the gun 
 - `pbr.vfx` supports self-illumination (`F_SELF_ILLUM`, scale, albedo factor, tint, mask texture), but the character's own material doesn't enable it. Whether it works alongside the outline feature, and how it renders in game, is untested.
 - The gun uses separate materials (`gigawatt_gun_*`).
 
+## AI model pipeline (test, 2026-12-20)
+One AI-generated model taken from reference image to game, to test the route before any detail work. The test files are kept outside the repo.
+
+1. **Reference image:** ChatGPT, front view, A-pose, flat grey background, no cape, arms clear of the body. Prompts are in `references/concept-art/prompts.md`.
+2. **Image to 3D:** Hunyuan 3D Global (web app, free tier). The default output was 1,498,782 triangles. Regenerated with the 50k option to 50,000 triangles, textured, and exported as GLB. No visible watermark seen.
+3. **Blender 5.2.6:** File > Import > glTF 2.0. The importer adds a 90° X rotation (quaternion W 0.707, X 0.707), so the Dimensions panel shows the height on Y (1.13 m). Fixed with Ctrl+A > All Transforms.
+4. **Export:** File > Export > FBX, Include: Selected Objects, Path Mode: Copy with Embed Textures.
+5. **Mixamo auto-rigger:** Use Symmetry on, Standard Skeleton (65). Marker placement:
+   - Chin: below the mustache
+   - Wrists: at the glove/forearm-guard join
+   - Elbows: at the top of the forearm guards
+   - Knees: just above the boots, not the coat hem
+   - Groin: where the legs split under the coat
+
+   The rig preview looked good. Animations tried: [ ].
+6. **Download:** FBX Binary, With Skin, no animation, pose option [ ]. Imported into Blender as an armature plus mesh with rotation X -90° and scale 100 (Mixamo works in cm). Left unapplied for the builder. The texture came through embedded. Deleted the unrigged copy and the default camera and light, and saved as `warden_test_rigged.blend`.
+7. **Builder 0.16.0:** built and installed.
+   - Settings: [ ]
+   - Warnings: [ ]
+   - Bone and mesh mapping: [ ]
+   - Physics mode: [ ]
+   - Movement preview: [ ]
+8. **In game via Deadlock Mod Manager:** the model loads (quick check only). Animations, coat behavior, gun, attachments and hitboxes are not yet checked.
+
+## Task 7: AI tool evaluation (2026-12-20)
+Constraints: free tools only; Intel Arc B580 (no CUDA); terms must allow showing and using the output in a public portfolio.
+
+| Tool | Decision | Terms | Limits and notes |
+|---|---|---|---|
+| Hunyuan 3D Global (web) | **Chosen** for image to 3D | Global terms (updated 2026-02-06): Tencent assigns its rights in outputs to the user. Published outputs should be marked AI-generated. Tencent may add visible watermarks and invisible marks | Free daily allowance is reported inconsistently (20/day at the 2025 launch, 5/day in a Nov 2026 report). Recheck before relying on it |
+| TRELLIS.2 / Pixal3D | Backup | MIT license (DINOv3 component under Meta's own license) | Free via Hugging Face demos / Comfy Cloud. Not practical locally: the official requirement is an NVIDIA GPU with 24 GB, and running on Arc is unverified. TRELLIS.2 can also texture an existing mesh, which is planned for the cape |
+| Meshy (free) | Rejected | CC BY 4.0 | Free downloads are limited to untextured Meshy 6 Lite models |
+| Tripo (free) | Rejected | Free outputs are non-commercial and public, and the docs list the IP as Tripo's | None recorded |
+| Mixamo | **Chosen** for rigging | Free and royalty-free | In maintenance mode |
+
 ## Plan implied by the findings
 **Keep:** skeleton and bone names, attachments, hitboxes, physics/ragdoll setup, gun and its materials, animations and anim graph, game data.
 
-**Replace:** body, hat, cage_hand, the two coat meshes, and the cloth proxy.
+**Replace:** body, hat, cage_hand, and the two coat meshes. The cloth proxy is not rebuilt by hand: the builder generates cloth from bone chains.
 
-**New work:** a cloth proxy and simulation setup for the cape; textures for the `pbr.vfx` material, including real AO, normal, and roughness maps, which the original doesn't have; an emissive approach for the purple glow.
+**New work:** a separate cape mesh with 4 to 6 `cape_*` bone chains, simulated through the builder's Automatic secondary motion; the caged hand and eye flask as separate pieces; textures for the `pbr.vfx` material, including real AO, normal, and roughness maps, which the original doesn't have; an emissive approach for the purple glow.
 
 ## Open questions
 - [ ] Self-illumination: does it work alongside the outline feature, and how does it render in game? Fallback: paint the glow into the color texture.
@@ -125,6 +163,16 @@ All 20 character mesh files (5 parts x 4 LODs) reference `warden_temp`; the gun 
 - [ ] LOD1 to LOD3 triangle counts, and the units of the LOD switch thresholds
 - [ ] Whether the model compiles and loads with only LOD0
 - [ ] Whether the decompiled `.vmdl` recompiles unchanged (smoke test)
+- [ ] Does the coat skirt need its own bone chains, or does the builder's Long skirts fine-tune suffice? The builder's moving parts are bone chains, and the test model's skirt is skinned to the thighs
+- [ ] Does the cape bone-chain approach work, in the Movement preview and in a match?
+- [ ] Did builder 0.16.0 change fabric detection in a way that affects us? The [release notes](https://github.com/OverseerAlbedo/deadlock-mod-builder/blob/main/docs/RELEASE_NOTES.md) say Prepare model now finds more moving parts, including parts named coat or sleeve, and that long hanging pieces move differently. The effect on our cape and coat is untested
+- [ ] Should the transforms of the Mixamo import (rotation X -90°, scale 100) be applied before the builder?
+- [ ] Do attachments and hitboxes line up with a real model?
+- [ ] Does the per-mesh limit of 524,288 corners (about 174k triangles) apply to body meshes? It is no longer in the current model preparation doc
+- [ ] Does the builder simplify the lower LODs, or reuse the source meshes unchanged on LOD1 to LOD3?
+- [ ] How does the builder handle the `low_violence` body group on `cage_hand`?
+- [ ] Can the extracted `warden.glb` serve as builder input? Its 152 cloth bones may confuse the bone mapping
+- [ ] Valve's current stance on mods has not been checked. My decision how to proceed
 
 ## Known issues log
 | Issue | Cause | Fix |
