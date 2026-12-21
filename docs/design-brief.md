@@ -6,7 +6,7 @@ A lore-inspired redesign of Deadlock's Warden, replacing his existing Neon Prime
 
 ## Inspiration and references
 
-- **Primary visual reference:** The approved front-view A-pose image in `references/concept-art/` (filename [ ]), AI-generated specifically for this project.
+- **Primary visual reference:** The approved front-view A-pose image in `references/concept-art/warden-front-approved.png`, AI-generated specifically for this project.
 - **Secondary inspiration:** Community-created Warden fan art depicting possible interpretations of his eventual canonical appearance. These designs inform the overall direction but will not be directly replicated.
 - **Character lore:** Warden's family history of militant alchemy, generational preparation for supernatural threats, and personal mission to protect humanity.
 - **Historical influences:** Early-20th-century military field uniforms, Edwardian clothing, and practical Victorian-era equipment.
@@ -14,7 +14,7 @@ A lore-inspired redesign of Deadlock's Warden, replacing his existing Neon Prime
 
 ### Key visual references
 
-- Approved reference: the front-view A-pose image in `references/concept-art/` (filename [ ])
+- Approved reference: the front-view A-pose image in `references/concept-art/warden-front-approved.png`
 - Original Warden in-game model: `references/original-model/`
 - Additional inspiration and reference material: `references/`
 - The approved reference supersedes the earlier concept sheet in `references/concept-art/`, which is kept as an early draft. Where any image conflicts with this brief, the brief takes precedence.

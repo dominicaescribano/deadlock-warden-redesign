@@ -8,6 +8,8 @@ The front view prompt predates the 2026-12-20 design change: it asks for a cape 
 
 Input: the earlier concept sheet, attached to the prompt.
 
+Results: `warden-front-approved.png` (approved, mantle over both shoulders) and `warden-front-rejected-asymmetric-cape.png` (rejected, cape over one shoulder).
+
 ```text
 Create a single full-body character reference image for 3D modeling, based on the attached concept sheet. Where the sheet and this description differ, follow this description.
 
@@ -31,11 +33,9 @@ Pose and format (important, this is a 3D modeling reference):
 - Single character only, no text, labels, color swatches or extra views
 ```
 
-## 2. Back view
+## 2. Remove cape
 
-[ ]
-
-## 3. Remove cape
+Result: `warden-front-no-cape.png`, the input for image to 3D.
 
 ```text
 Keep this exact character, pose, framing, lighting and background, and every detail unchanged, but remove the cape completely. Show the coat's shoulders, sleeves and back as they would look underneath it. Keep the hood, which is part of the coat. There must be clear empty background between each arm and the body from armpit to hand.
