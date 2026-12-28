@@ -103,5 +103,26 @@
 
 **Decision / next step:** Full in-game check of the test model (animations, coat, gun, attachments), then the cape test.
 
+## 2026-12-28: In-game check of the AI test model
+
+**Goal:** Check the AI test model in game and record the builder settings, the problems, and what it answers for the next version.
+
+**Result:** The model loads in game.
+
+**Builder settings used:**
+- Physics mode: **Preserve original physics** (default).
+- Mesh mapping: **Apply suggested mapping**. `node_0.001` is mapped to `body`. `hat`, `cage_hand`, `backfaces_front_coat` and `backfaces_rear_coat` are switched off, and so are Warden's club, handcuffs, keys and hand_cage pieces. The gun is kept.
+- Material surface: preset generic, roughness 0.5, metalness 0.
+
+**Problems found:**
+- The coat skirt stretches with the legs. It is skinned to the thighs, and Preserve mode moves only the hero's own cloth.
+- The hands don't wrap around the gun. Possible causes are the finger mapping or a hand proportion mismatch. Neither is verified.
+
+**Questions answered:**
+- The Hunyuan export includes a normal map.
+- The builder's material step has an Emission image slot and a **Change glow (emission)** option. The interaction with the outline is untested.
+
+**Decision / next step:** No fixes on this model. The art direction changes in `docs/design-brief.md` (Art direction notes, 2026-12-28) require a v2 reference image and a regenerated model first.
+
 ## Entry template
 [keep your template here]

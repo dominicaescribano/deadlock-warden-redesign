@@ -139,6 +139,10 @@ One AI-generated model taken from reference image to game, to test the route bef
    - Movement preview: [ ]
 8. **In game via Deadlock Mod Manager:** the model loads (quick check only). Animations, coat behavior, gun, attachments and hitboxes are not yet checked.
 
+### Findings from the in-game check (2026-12-28)
+- **Normal map from Hunyuan:** the export includes a normal map.
+- **Builder emission support:** the builder's material step has an Emission image slot and a **Change glow (emission)** option. How it interacts with the outline is untested (see Open questions).
+
 ## Task 7: AI tool evaluation (2026-12-20)
 Constraints: free tools only; Intel Arc B580 (no CUDA); terms must allow showing and using the output in a public portfolio.
 
@@ -158,7 +162,7 @@ Constraints: free tools only; Intel Arc B580 (no CUDA); terms must allow showing
 **New work:** a separate cape mesh with 4 to 6 `cape_*` bone chains, simulated through the builder's Automatic secondary motion; the caged hand and eye flask as separate pieces; textures for the `pbr.vfx` material, including real AO, normal, and roughness maps, which the original doesn't have; an emissive approach for the purple glow.
 
 ## Open questions
-- [ ] Self-illumination: does it work alongside the outline feature, and how does it render in game? Fallback: paint the glow into the color texture.
+- [ ] Self-illumination: the builder has emission controls (see the 2026-12-28 findings), but does it work alongside the outline feature, and how does it render in game? Fallback: paint the glow into the color texture.
 - [ ] Do the coat meshes use `$cloth_` vertex groups? Are any meshes weighted to the club and keys bones?
 - [ ] LOD1 to LOD3 triangle counts, and the units of the LOD switch thresholds
 - [ ] Whether the model compiles and loads with only LOD0
@@ -173,6 +177,7 @@ Constraints: free tools only; Intel Arc B580 (no CUDA); terms must allow showing
 - [ ] How does the builder handle the `low_violence` body group on `cage_hand`?
 - [ ] Can the extracted `warden.glb` serve as builder input? Its 152 cloth bones may confuse the bone mapping
 - [ ] Valve's current stance on mods has not been checked. My decision how to proceed
+- [ ] Does the finger bone mapping cause the gun grip problem? The test model's hands don't wrap around the gun
 
 ## Known issues log
 | Issue | Cause | Fix |
