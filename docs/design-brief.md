@@ -86,6 +86,14 @@ Avoid:
 - Excessive trophies or ornamental accessories.
 - Overly clean, pristine clothing.
 
+## Art direction notes (2026-12-28)
+
+From the in-game check of the AI test model. These changes require a v2 reference image and a regenerated model first.
+
+1. **Bigger, more muscular body:** The body must match Warden's heavy build. The test model reads thin next to other heroes. The bulk must come from the reference image, since match hero proportions only matches bone lengths.
+2. **Closer to Deadlock's stylization:** Simpler, chunkier shapes, fewer small straps and buckles, larger readable forms, and painted textures, with less realism and grime noise.
+3. **Weapon reskin:** Plan it after the character is approved (new task).
+
 ## Constraints
 
 ### Technical constraints
